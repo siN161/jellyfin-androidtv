@@ -1,10 +1,14 @@
 package org.jellyfin.androidtv.ui.browsing.composable.inforow
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.unit.dp
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.ui.base.Text
 import java.text.NumberFormat
@@ -16,11 +20,13 @@ import java.text.NumberFormat
  */
 @Composable
 fun InfoRowCommunityRating(communityRating: Float) {
-	InfoRowItem(
-		icon = ImageVector.vectorResource(R.drawable.ic_star),
-		iconTint = Color(0xFFEECE55),
-		contentDescription = stringResource(R.string.lbl_community_rating),
-	) {
+	// Fork: IMDb logo instead of the star. Drawn here because InfoRowItem forces a square, tinted icon.
+	InfoRowItem(contentDescription = null) {
+		Image(
+			imageVector = ImageVector.vectorResource(R.drawable.fork_ic_rating_imdb),
+			contentDescription = stringResource(R.string.lbl_community_rating),
+			modifier = Modifier.size(width = 32.dp, height = 16.dp),
+		)
 		Text(String.format("%.1f", communityRating * 10f))
 	}
 }
