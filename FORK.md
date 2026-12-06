@@ -1,7 +1,7 @@
 # Jellyfin Android TV – Fork „IMDb"
 
 Privater Fork von [jellyfin-androidtv](https://github.com/jellyfin/jellyfin-androidtv).
-Er läuft als eigene App „Jellyfin (IMDb)" neben der offiziellen App.
+Er läuft als eigene App „JellySin" neben der offiziellen App.
 
 ## Was ist geändert
 
@@ -86,7 +86,7 @@ adb connect <TV-IP>:5555
 adb install -r app/build/outputs/apk/debug/jellyfin-androidtv-v0.0.0-dev.1-debug.apk
 ```
 
-Der Debug-Build hat die App-ID `org.jellyfin.androidtv.imdb.debug` und heißt „Jellyfin (IMDb) Debug".
+Der Debug-Build hat die App-ID `org.jellyfin.androidtv.imdb.debug` und heißt „JellySin Debug".
 Er lässt sich neben dem Release-Build installieren.
 
 Ein signierter Release-Build entsteht lokal so:

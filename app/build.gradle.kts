@@ -64,7 +64,7 @@ android {
 			resValue("string", "app_search_suggest_intent_data", "content://${defaultConfig.applicationId}.content/intent")
 
 			// Set flavored application name
-			resValue("string", "app_name", "Jellyfin (IMDb)")
+			resValue("string", "app_name", "JellySin")
 
 			buildConfigField("boolean", "DEVELOPMENT", "false")
 
@@ -81,7 +81,7 @@ android {
 			resValue("string", "app_search_suggest_intent_data", "content://${defaultConfig.applicationId + applicationIdSuffix}.content/intent")
 
 			// Set flavored application name
-			resValue("string", "app_name", "Jellyfin (IMDb) Debug")
+			resValue("string", "app_name", "JellySin Debug")
 
 			buildConfigField("boolean", "DEVELOPMENT", (defaultConfig.versionCode!! < 100).toString())
 		}
