@@ -107,12 +107,18 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 			// Check for coroutine cancellation
 			if (!isActive) return@launch
 
+			// Fork: the JellyMatch row goes directly below "continue watching", or last when that section is not active
+			val forkJellyMatch = forkJellyMatchRow(api)
+
 			// Actually add the sections
 			for (section in homesections) when (section) {
 				HomeSectionType.LATEST_MEDIA -> rows.add(helper.loadRecentlyAdded(userViewsRepository.views.first()))
 				HomeSectionType.LIBRARY_TILES_SMALL -> rows.add(HomeFragmentViewsRow(small = false))
 				HomeSectionType.LIBRARY_BUTTONS -> rows.add(HomeFragmentViewsRow(small = true))
-				HomeSectionType.RESUME -> rows.add(helper.loadResumeVideo())
+				HomeSectionType.RESUME -> {
+					rows.add(helper.loadResumeVideo())
+					forkJellyMatch?.let(rows::add)
+				}
 				HomeSectionType.RESUME_AUDIO -> rows.add(helper.loadResumeAudio())
 				HomeSectionType.RESUME_BOOK -> Unit // Books are not (yet) supported
 				HomeSectionType.ACTIVE_RECORDINGS -> rows.add(helper.loadLatestLiveTvRecordings())
@@ -122,9 +128,9 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 					rows.add(helper.loadOnNow())
 				}
 
-				HomeSectionType.FORK_JELLYMATCH -> forkJellyMatchRow(api)?.let(rows::add)
 				HomeSectionType.NONE -> Unit
 			}
+			if (HomeSectionType.RESUME !in homesections) forkJellyMatch?.let(rows::add)
 
 			// Add sections to layout
 			withContext(Dispatchers.Main) {

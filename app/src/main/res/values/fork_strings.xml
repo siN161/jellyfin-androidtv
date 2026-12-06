@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Fork: name of the home section that shows the JellyMatch playlist. -->
-    <string name="fork_home_section_jellymatch" translatable="false">JellyMatch</string>
-</resources>

@@ -21,6 +21,9 @@ private const val JELLYMATCH_CHUNK_SIZE = 50
  * JellyMatch writes the movie a round decided on into that playlist, so this row only reads. The items are requested through the
  * regular items query with the playlist as parent, which keeps the order of the playlist. Returns null when the current user has no
  * such playlist, the row is left out in that case.
+ *
+ * The row is not a home section setting on purpose: those settings are stored on the server and shared with clients that do not know
+ * a fork value and overwrite it with their default.
  */
 suspend fun forkJellyMatchRow(api: ApiClient): HomeFragmentRow? {
 	val playlist = runCatching {
