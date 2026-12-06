@@ -34,6 +34,7 @@ import org.jellyfin.androidtv.data.repository.CustomMessageRepository
 import org.jellyfin.androidtv.data.repository.NotificationsRepository
 import org.jellyfin.androidtv.data.repository.UserViewsRepository
 import org.jellyfin.androidtv.data.service.BackgroundService
+import org.jellyfin.androidtv.fork.forkHomeRows
 import org.jellyfin.androidtv.fork.forkJellyMatchRow
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.preference.UserSettingPreferences
@@ -98,8 +99,11 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 				userRepository.currentUser.filterNotNull().first()
 			}
 
+			// Fork: the server plugin "Home Screen Sections" decides the rows when it is in use, the sections below are the fallback
+			val forkHome = forkHomeRows(api, currentUser.id, helper)
+
 			// Start out with default sections
-			val homesections = userSettingPreferences.activeHomesections
+			val homesections = if (forkHome == null) userSettingPreferences.activeHomesections else emptyList()
 
 			// Make sure the rows are empty
 			val rows = mutableListOf<HomeFragmentRow>()
@@ -108,7 +112,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 			if (!isActive) return@launch
 
 			// Fork: the JellyMatch row goes directly below "continue watching", or last when that section is not active
-			val forkJellyMatch = forkJellyMatchRow(api)
+			val forkJellyMatch = if (forkHome == null) forkJellyMatchRow(api) else null
 
 			// Actually add the sections
 			for (section in homesections) when (section) {
@@ -131,6 +135,7 @@ class HomeRowsFragment : RowsSupportFragment(), AudioEventListener, View.OnKeyLi
 				HomeSectionType.NONE -> Unit
 			}
 			if (HomeSectionType.RESUME !in homesections) forkJellyMatch?.let(rows::add)
+			forkHome?.let(rows::addAll)
 
 			// Add sections to layout
 			withContext(Dispatchers.Main) {
