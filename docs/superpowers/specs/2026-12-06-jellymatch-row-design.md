@@ -9,32 +9,24 @@ JellyMatch-Repository unter
 
 ## Verhalten
 
-- Die Zeile ist ein neuer Abschnittstyp und wird in den Startseiten-Einstellungen
-  gewählt wie die vorhandenen. Sie ist nicht von selbst aktiv.
-- Sie zeigt die Filme der Playlist in deren Reihenfolge; die neueste Wahl steht vorn,
-  weil JellyMatch sie an Position 0 einfügt.
-- Überschrift ist der Name der Playlist.
-- Findet der angemeldete Nutzer keine Playlist mit diesem Namen, oder ist sie leer,
-  entfällt die Zeile ohne Meldung.
+- Die Zeile erscheint von selbst, sobald der angemeldete Nutzer eine Playlist „JellyMatch" hat.
+  Sie ist kein wählbarer Startseiten-Abschnitt: Diese Einstellungen liegen auf dem Server und
+  werden mit Clients geteilt, die einen Fork-Wert nicht kennen und ihn überschreiben.
+- Sie steht direkt unter „Weiterschauen". Ist dieser Abschnitt nicht aktiv, steht sie ganz unten.
+- Sie zeigt die Filme der Playlist in deren Reihenfolge; die neueste Wahl steht vorn, weil
+  JellyMatch sie an Position 0 einfügt.
+- Hat der Nutzer keine solche Playlist, oder ist sie leer, entfällt die Zeile ohne Meldung.
 - Die Karten verhalten sich wie in jeder anderen Filmzeile.
 
 ## Aufbau
 
-**Neuer Code im Package `org.jellyfin.androidtv.fork`:**
+- `fork/ForkJellyMatchRow.kt`: sucht die Playlist über ihren Namen und reicht eine Item-Abfrage
+  mit der Playlist als `parentId` an die vorhandene `HomeFragmentBrowseRowDefRow`. Am Server
+  geprüft: Diese Abfrage behält die Reihenfolge der Playlist.
+- `ui/home/HomeRowsFragment.kt`: lädt die Zeile vor dem Aufbau der Abschnitte und fügt sie nach
+  „Weiterschauen" ein.
 
-- Eine Konstante für den Playlist-Namen (`JellyMatch`).
-- Eine Zeilen-Klasse nach dem Muster der vorhandenen `HomeFragment*Row`: Sie sucht die
-  Playlist des Nutzers über ihren Namen, baut daraus eine Item-Abfrage und reicht sie an
-  die vorhandene `HomeFragmentBrowseRowDefRow` weiter. Schlägt die Suche fehl, fügt sie
-  nichts hinzu.
-
-**Eingriffe in Upstream-Dateien, so klein wie möglich:**
-
-- `constant/HomeSectionType.kt`: ein Enum-Eintrag.
-- `ui/home/HomeRowsFragment.kt`: ein Zweig in der Zuordnung von Abschnittstyp zu Zeile.
-- `res/values`: der Anzeigename des Abschnitts in einer eigenen Datei mit Präfix `fork_`.
-
-## Vor dem Umsetzungsplan zu prüfen
+## Ursprünglich offene Punkte
 
 - Mit welchem Aufruf des Jellyfin-SDK der Fork eine Playlist über ihren Namen findet und
   ihre Einträge in Playlist-Reihenfolge erhält.
@@ -46,8 +38,8 @@ JellyMatch-Repository unter
 ## Abnahme
 
 - `./gradlew assembleDebug` läuft durch.
-- Auf dem Fernseher: Abschnitt in den Einstellungen wählbar; Zeile zeigt die Filme der
-  Playlist in richtiger Reihenfolge; bei einem Nutzer ohne Playlist fehlt die Zeile.
+- Auf dem Fernseher: Die Zeile steht unter „Weiterschauen" und zeigt die Filme der Playlist in
+  richtiger Reihenfolge; bei einem Nutzer ohne Playlist fehlt sie.
 
 ## Webclient
 
