@@ -19,6 +19,9 @@ class MyDetailsOverviewRow @JvmOverloads constructor(
 	val actions get() = _actions.toList()
 	val visibleActions get() = _actions.count { it.isVisible }
 
+	// Fork: logo shown above the poster
+	var forkLogoUrl: String? = null
+
 	fun clearActions() = _actions.clear()
 	fun addAction(button: TextUnderButton) = _actions.add(button)
 }

@@ -77,15 +77,16 @@ fun AppBackground() {
 			label = "BackgroundTransition",
 		) { background ->
 			if (background != null) {
+				// Fork: blur the bitmap itself, Modifier.blur has no effect before Android 12
+				val image = if (blurBackground) remember(background) { org.jellyfin.androidtv.fork.forkBlur(background) } else background
 				Image(
-					bitmap = background,
+					bitmap = image,
 					contentDescription = null,
 					alignment = Alignment.Center,
 					contentScale = ContentScale.Crop,
 					colorFilter = ColorFilter.tint(colorResource(R.color.background_filter), BlendMode.SrcAtop),
 					modifier = Modifier
 						.fillMaxSize()
-						.then(if (blurBackground) Modifier.blur(10.dp) else Modifier)
 				)
 			} else {
 				AppThemeBackground()

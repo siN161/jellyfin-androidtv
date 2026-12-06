@@ -373,7 +373,8 @@ private fun CardViewHolderContent(
 					)
 				}
 			},
-			modifier = Modifier
+			// Fork: raised look with a soft shadow and a bit more room between cards
+			modifier = org.jellyfin.androidtv.fork.forkRaisedCardModifier()
 				.size(size)
 		)
 	}

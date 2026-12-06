@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fork: app background of the Mauve theme, a diagonal gradient from top left to bottom right -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="@color/fork_mauve_background"
+        android:endColor="@color/fork_mauve_surface" />
+    <!-- The background is drawn as a bitmap and needs a size for that -->
+    <size
+        android:width="480dp"
+        android:height="270dp" />
+</shape>
