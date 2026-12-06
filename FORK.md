@@ -12,6 +12,7 @@ Alle Änderungen liegen als einzelne Commits auf dem Branch `imdb`, direkt auf e
 | IMDb-Logo statt Stern bei der Community-Bewertung | `app/src/main/res/drawable/fork_ic_rating_imdb.xml`, `InfoRowCommunityRating` in `app/src/main/java/org/jellyfin/androidtv/ui/browsing/composable/inforow/rating.kt` |
 | Eigene App-ID `org.jellyfin.androidtv.imdb` und App-Name | `app/build.gradle.kts` |
 | Automatischer Sync und Release | `.github/workflows/fork-sync.yaml` |
+| Startseiten-Abschnitt „JellyMatch“: zeigt die Filme der Jellyfin-Playlist „JellyMatch“, die die Web-App JellyMatch schreibt. In den Startseiten-Einstellungen wählbar | `app/src/main/java/org/jellyfin/androidtv/fork/ForkJellyMatchRow.kt`, `app/src/main/res/values/fork_strings.xml`, je eine Zeile in `constant/HomeSectionType.kt` und `ui/home/HomeRowsFragment.kt` |
 
 Die Bewertung selbst kommt unverändert vom Server (Feld `CommunityRating`). Damit dort IMDb-Werte stehen,
 muss auf dem Server ein passendes Plugin laufen.
