@@ -21,6 +21,5 @@ enum class HomeSectionType(
 	ACTIVE_RECORDINGS("activerecordings", R.string.home_section_active_recordings),
 	NEXT_UP("nextup", R.string.home_section_next_up),
 	LIVE_TV("livetv", R.string.home_section_livetv),
-	FORK_JELLYMATCH("fork_jellymatch", R.string.fork_home_section_jellymatch),
 	NONE("none", R.string.home_section_none),
 }
