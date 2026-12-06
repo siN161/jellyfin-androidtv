@@ -34,6 +34,7 @@ class MyDetailsOverviewRowPresenter(
 			binding.infoValue3.text = row.infoItem3?.value
 
 			binding.mainImage.load(row.imageDrawable, null, null, 1.0, 0)
+			binding.forkLogoImage.load(row.forkLogoUrl, null, null, 1.0, 0) // Fork
 
 			setSummary(row.summary)
 

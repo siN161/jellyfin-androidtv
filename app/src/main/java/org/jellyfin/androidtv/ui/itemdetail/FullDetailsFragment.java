@@ -422,10 +422,9 @@ public class FullDetailsFragment extends Fragment implements RecordingIndicatorV
 
             mDetailsOverviewRow = new MyDetailsOverviewRow(item);
 
-            String primaryImageUrl = imageHelper.getValue().getLogoImageUrl(mBaseItem, 600);
-            if (primaryImageUrl == null) {
-                primaryImageUrl = imageHelper.getValue().getPrimaryImageUrl(mBaseItem, false, null, posterHeight);
-            }
+            // Fork: always show the poster, the logo goes above it
+            String primaryImageUrl = imageHelper.getValue().getPrimaryImageUrl(mBaseItem, false, null, posterHeight);
+            mDetailsOverviewRow.setForkLogoUrl(imageHelper.getValue().getLogoImageUrl(mBaseItem, 600));
 
             mDetailsOverviewRow.setSummary(item.getOverview());
             switch (item.getType()) {

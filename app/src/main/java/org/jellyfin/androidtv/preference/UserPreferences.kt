@@ -42,7 +42,7 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
 		/**
 		 * Select the app theme
 		 */
-		var appTheme = enumPreference("app_theme", AppTheme.DARK)
+		var appTheme = enumPreference("app_theme", AppTheme.FORK_MAUVE) // Fork: Mauve is the default theme
 
 		/**
 		 * Behavior of app background while browsing
