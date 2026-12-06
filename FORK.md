@@ -13,6 +13,7 @@ Alle Änderungen liegen als einzelne Commits auf dem Branch `imdb`, direkt auf e
 | Eigene App-ID `org.jellyfin.androidtv.imdb` und App-Name | `app/build.gradle.kts` |
 | Automatischer Sync und Release | `.github/workflows/fork-sync.yaml` |
 | Startseiten-Zeile „JellyMatch“: zeigt die Filme der Jellyfin-Playlist „JellyMatch“, die die Web-App JellyMatch schreibt. Erscheint von selbst direkt unter „Weiterschauen“, sobald der Nutzer diese Playlist hat; ohne den Abschnitt „Weiterschauen“ steht sie ganz unten | `app/src/main/java/org/jellyfin/androidtv/fork/ForkJellyMatchRow.kt`, wenige Zeilen in `ui/home/HomeRowsFragment.kt` |
+| Startseite wie im Webclient: Nutzt der Server das Plugin „Home Screen Sections“, zeigt die App dessen Zeilen in dessen Reihenfolge. Ohne das Plugin bleibt die übliche Startseite | `app/src/main/java/org/jellyfin/androidtv/fork/ForkHomeSections.kt`, `fork/ForkHomeRows.kt`, wenige Zeilen in `ui/home/HomeRowsFragment.kt` |
 
 Die Bewertung selbst kommt unverändert vom Server (Feld `CommunityRating`). Damit dort IMDb-Werte stehen,
 muss auf dem Server ein passendes Plugin laufen.
