@@ -79,4 +79,5 @@ data class ColorScheme(
 	val scrim: Color,
 )
 
-val LocalColorScheme = staticCompositionLocalOf { colorScheme() }
+// Fork: use the fork color scheme
+val LocalColorScheme = staticCompositionLocalOf { org.jellyfin.androidtv.fork.forkColorScheme() }

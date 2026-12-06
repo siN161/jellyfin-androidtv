@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fork: theme based on the "Mauve" gradient of the JellySkin web theme -->
+    <color name="fork_mauve_background">#0D0812</color>
+    <color name="fork_mauve_surface">#31202F</color>
+    <color name="fork_mauve_accent">#BB81B2</color>
+    <color name="fork_mauve_focus">#D19FC9</color>
+
+    <string name="fork_pref_theme_mauve" translatable="false">Mauve</string>
+
+    <style name="Theme.Jellyfin.ForkMauve" parent="Theme.Jellyfin">
+        <!-- Colors -->
+        <item name="android:colorAccent">@color/fork_mauve_accent</item>
+        <item name="defaultBackground">@drawable/fork_background_mauve</item>
+        <item name="cardImageBackground">@color/fork_mauve_surface</item>
+        <item name="defaultSearchColor">@color/fork_mauve_accent</item>
+        <item name="progressPrimary">@color/fork_mauve_accent</item>
+        <item name="buttonDefaultHighlightBackground">@color/fork_mauve_focus</item>
+        <item name="inputDefaultHighlightBackground">@color/fork_mauve_focus</item>
+        <item name="popupMenuBackground">@color/fork_mauve_surface</item>
+
+        <!-- Control icons -->
+        <item name="controlIconForegroundActive">@color/fork_mauve_accent</item>
+    </style>
+</resources>

@@ -20,4 +20,9 @@ enum class AppTheme(
 	 * A theme with a more muted accent color, inspired by CTalvio's Monochromic CSS theme for Jellyfin Web
 	 */
 	MUTED_PURPLE(R.string.pref_theme_muted_purple),
+
+	/**
+	 * Fork: a theme based on the "Mauve" gradient of the JellySkin web theme
+	 */
+	FORK_MAUVE(R.string.fork_pref_theme_mauve),
 }
