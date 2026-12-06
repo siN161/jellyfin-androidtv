@@ -12,7 +12,7 @@ import org.jellyfin.sdk.model.api.request.GetItemsRequest
 import timber.log.Timber
 
 /** Fork: name of the playlist that the JellyMatch web app keeps on the server. */
-private const val JELLYMATCH_PLAYLIST_NAME = "JellyMatch"
+const val FORK_JELLYMATCH_PLAYLIST_NAME = "JellyMatch"
 private const val JELLYMATCH_CHUNK_SIZE = 50
 
 /**
@@ -30,7 +30,7 @@ suspend fun forkJellyMatchRow(api: ApiClient): HomeFragmentRow? {
 		api.itemsApi.getItems(
 			includeItemTypes = setOf(BaseItemKind.PLAYLIST),
 			recursive = true,
-		).content.items.firstOrNull { it.name == JELLYMATCH_PLAYLIST_NAME }
+		).content.items.firstOrNull { it.name == FORK_JELLYMATCH_PLAYLIST_NAME }
 	}.onFailure { error ->
 		Timber.w(error, "Fork: unable to look up the JellyMatch playlist")
 	}.getOrNull() ?: return null
@@ -43,7 +43,7 @@ suspend fun forkJellyMatchRow(api: ApiClient): HomeFragmentRow? {
 
 	return HomeFragmentBrowseRowDefRow(
 		BrowseRowDef(
-			JELLYMATCH_PLAYLIST_NAME,
+			FORK_JELLYMATCH_PLAYLIST_NAME,
 			query,
 			JELLYMATCH_CHUNK_SIZE,
 			false,
